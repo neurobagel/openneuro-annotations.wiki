@@ -12,8 +12,6 @@ Bulk-annotate (using a combo of heuristics and LLM-assisted annotation) all unan
   - Variables not annotated: diagnosis, derivative metadata
 - N increase from 321 datasets, 18499 subjects to 389 datasets, 34674 subjects
 
-## Processing notes
-
 ## Curating data for annotation
 ### On `participants.tsv` files in `annotate-openneuro/data/`:
 - Some of them are empty files
@@ -44,7 +42,7 @@ INFO: Unannotated dataset in top 50% with most columns: ds004796, n_columns: 87
 INFO: Unannotated dataset in top 50% with fewest columns: ds006148, n_columns: 2
 ```
 
-### On potential future improvements for `get_openneuro_tabular_overview.py`:
+### Potential future improvements for `get_openneuro_tabular_overview.py`:
 - `ds006169` is a large dataset (around 257 subjects) and appears to have a well-formatted TSV in https://github.com/OpenNeuroDatasets/ds006169/blob/main/participants.tsv, but the fetched version is comma-separated and thus excluded
 - Datasets not detected with `participant_id` column:
   - `ds006169` (n=257) - has `participant_id` column but is a CSV (see above note)
@@ -56,7 +54,7 @@ INFO: Unannotated dataset in top 50% with fewest columns: ds006148, n_columns: 2
 - Cumulative sum should be recalculated for unannotated subset of datasets
 - Sort order not stable across runs - can use `kind=stable`
 
-### On fetching `participants.json` files (as of 2026/03/15)
+### Fetching `participants.json` files (as of 2026/03/15)
 - 1695 / 1858 dataset repos in OpenNeuroDatasets are not empty
   - Datasets missing `participants.json`: 792 / 1695
 - We currently have `participants.json` for some datasets where we don't have the corresponding `participants.tsv` files, possibly because the two file types were fetched several weeks apart? These are:
@@ -119,16 +117,42 @@ Specific dataset issues:
 - ds006159 - participants.json is a git annex object path
 - ds007329 - participants.json is a git annex object path
 
-## Commonly encountered variables that are not supported by Neurobagel data model
+### Commonly encountered variables that are not supported by Neurobagel data model
 race, ethnicity, education, handedness, body mass index/BMI, weight, release, occupation, income, species, strain
 
-## Common neuropsych assessments not covered by our SNOMED terms list
+### Common assessments not covered by our SNOMED terms list
 - stop-signal task
 - balloon analogue risk taking task
 - go/no-go task
 - n-back
 - Edinburgh handedness inventory
 - ...
+
+## Running the CLI
+### Common reasons for CLI failures:
+
+❗ most common (by eye)
+
+### Neurobagel-related
+- BIDS dataset doesn't contain any Neurobagel-supported suffixes ❗
+  - Our CLI runner script for OpenNeuro doesn't store pheno-only JSONLDs https://github.com/OpenNeuroDatasets-JSONLD/.github/blob/main/code/run_cli_single_dataset.sh
+- BIDS IDs =/= pheno TSV IDs ❗
+  - most because of different ID formatting (e.g., no `sub-` prefix in TSV, or has leading `0`, or using `_` instead of `-`, or some combination like `sub-123` vs. `sub-0123`)
+- Some datasets are not synced with their upstream (e.g., ds006861)
+  - issue: latest annotated data dicts created based off data in OpenNeuroDatasets
+  - `sync_repos.yml` isn't sufficient here - these datasets that are out of sync usually have diverging changes the wf doesn't know how to handle
+- Missing Neurobagel annotations (not yet caught ahead of time)❗
+  - We could probably be smarter about this, and maybe first just get all datasets with annotations
+
+### Data quality
+- BIDS dataset itself is invalid
+- Empty rows/missing IDs
+- Duplicate rows for same participant ID (or participant & session ID)
+
+### Issues with first-round ON annotations
+- Multiple datasets annotated using heuristics have age & sex swapped (incl. in the annotation), resulting in failed attempted numerical transformations on sex columns (e.g., ds003453)
+- Some TSV column names or values have trailing whitespace that is not captured in the data dictionary = CLI can't match dict and TSV  ❗
+- Weird case: https://github.com/OpenNeuroDatasets-JSONLD/ds003346/blob/master/participants.json not sure what's going on with the `n/a` term URLs here
 
 ## Datasets lost during process
 
