@@ -42,7 +42,7 @@ INFO: Unannotated dataset in top 50% with most columns: ds004796, n_columns: 87
 INFO: Unannotated dataset in top 50% with fewest columns: ds006148, n_columns: 2
 ```
 
-### Potential future improvements for `get_openneuro_tabular_overview.py`:
+### Potential future improvements for `get_openneuro_tabular_overview.py`
 - `ds006169` is a large dataset (around 257 subjects) and appears to have a well-formatted TSV in https://github.com/OpenNeuroDatasets/ds006169/blob/main/participants.tsv, but the fetched version is comma-separated and thus excluded
 - Datasets not detected with `participant_id` column:
   - `ds006169` (n=257) - has `participant_id` column but is a CSV (see above note)
@@ -98,7 +98,7 @@ ds007486
 
 `ds006169` is a large dataset (around 257 subjects) and appears to have a well-formatted TSV in https://github.com/OpenNeuroDatasets/ds006169/blob/main/participants.tsv, but the fetched version is comma-separated and thus excluded
 
-### 90 datasets currently covering top 50% of OpenNeuro
+#### 90 datasets currently covering top 50% of OpenNeuro
 
 - some `Levels` in `participants.json` don't exactly match values found in the TSV, e.g. "one" instead of "1"
 - some column values are described in column description rather than in `Levels`
@@ -112,7 +112,7 @@ Specific dataset issues:
 - ds006923: `participants.json` has a top-level [`"Description"` key](https://github.com/neurobagel/annotate-openneuro/blob/main/data/ds006923.json#L2) that is not Neurobagel data dict schema valid
 - ds005143: has age and sex columns swapped
 
-### Other datasets
+#### Other datasets
 - ds002873 - invalid participants.json, is a list of dicts
 - ds006159 - participants.json is a git annex object path
 - ds007329 - participants.json is a git annex object path
@@ -129,11 +129,11 @@ race, ethnicity, education, handedness, body mass index/BMI, weight, release, oc
 - ...
 
 ## Running the CLI
-### Common reasons for CLI failures:
+### Common reasons for CLI failures
 
 ❗ most common (by eye)
 
-### Neurobagel-related
+#### Neurobagel-related
 - BIDS dataset doesn't contain any Neurobagel-supported suffixes ❗
   - Our CLI runner script for OpenNeuro doesn't store pheno-only JSONLDs https://github.com/OpenNeuroDatasets-JSONLD/.github/blob/main/code/run_cli_single_dataset.sh
 - BIDS IDs =/= pheno TSV IDs ❗
@@ -144,12 +144,12 @@ race, ethnicity, education, handedness, body mass index/BMI, weight, release, oc
 - Missing Neurobagel annotations (not yet caught ahead of time)❗
   - We could probably be smarter about this, and maybe first just get all datasets with annotations
 
-### Data quality
+#### Data quality
 - BIDS dataset itself is invalid
 - Empty rows/missing IDs
 - Duplicate rows for same participant ID (or participant & session ID)
 
-### Issues with first-round ON annotations
+#### Issues with first-round ON annotations
 - Multiple datasets annotated using heuristics have age & sex swapped (incl. in the annotation), resulting in failed attempted numerical transformations on sex columns (e.g., ds003453)
 - Some TSV column names or values have trailing whitespace that is not captured in the data dictionary = CLI can't match dict and TSV  ❗
 - Weird case: https://github.com/OpenNeuroDatasets-JSONLD/ds003346/blob/master/participants.json not sure what's going on with the `n/a` term URLs here
