@@ -163,7 +163,6 @@ Pushing data dictionaries to OpenNeuroDatasets-JSONLD using the `tools` API: 88/
 - ds005270 - see issue https://github.com/neurobagel/tools/issues/80
 
 Running the CLI: 68/88 🆗 (20 lost)
-- For details on common CLI failures, see https://github.com/neurobagel/planning/issues/371#issuecomment-4159926707
 
 ## Updates to OpenNeuro node
 Initial numbers: `Summary stats: 321 datasets, 18499 subjects`
